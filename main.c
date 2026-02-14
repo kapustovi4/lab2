@@ -5,21 +5,60 @@
 int main() {
     int secret, guess;
     int attempts = 0;
+    int max_attempts;
+    int max_number;
+    int level;
     
-    // Запускаем генератор случайных чисел
     srand(time(NULL));
-    
-    // Загадываем число от 1 до 100
-    secret = rand() % 100 + 1;
     
     printf("====================================\n");
     printf("         УГАДАЙ ЧИСЛО\n");
-    printf("====================================\n");
-    printf("Я загадал число от 1 до 100.\n");
-    printf("Попробуй угадать!\n\n");
+    printf("====================================\n\n");
+    
+    // Выбор уровня сложности
+    printf("Выбери уровень сложности:\n");
+    printf("1 - Лёгкий (числа от 1 до 50, 10 попыток)\n");
+    printf("2 - Средний (числа от 1 до 100, 7 попыток)\n");
+    printf("3 - Сложный (числа от 1 до 200, 5 попыток)\n");
+    printf("Твой выбор: ");
+    scanf("%d", &level);
+    
+    // Настройка параметров в зависимости от уровня
+    switch(level) {
+        case 1:
+            max_number = 50;
+            max_attempts = 10;
+            break;
+        case 2:
+            max_number = 100;
+            max_attempts = 7;
+            break;
+        case 3:
+            max_number = 200;
+            max_attempts = 5;
+            break;
+        default:
+            printf("Неверный выбор. Играем на среднем.\n");
+            max_number = 100;
+            max_attempts = 7;
+    }
+    
+    // Загадываем число
+    secret = rand() % max_number + 1;
+    
+    printf("\nЯ загадал число от 1 до %d.\n", max_number);
+    printf("У тебя %d попыток. Поехали!\n\n", max_attempts);
     
     do {
-        printf("Твой вариант: ");
+        // Проверка, остались ли попытки
+        if (attempts >= max_attempts) {
+            printf("\n❌ КОНЕЦ ИГРЫ! Попытки закончились.\n");
+            printf("Было загадано число: %d\n", secret);
+            break;
+        }
+        
+        printf("Попытка %d из %d. Твой вариант: ", 
+               attempts + 1, max_attempts);
         scanf("%d", &guess);
         attempts++;
         
@@ -28,10 +67,10 @@ int main() {
         } else if (guess > secret) {
             printf("Моё число меньше\n");
         } else {
-            printf("\nПОЗДРАВЛЯЮ! Ты угадал!\n");
+            printf("\n🎉 ПОЗДРАВЛЯЮ! Ты угадал!\n");
             printf("Количество попыток: %d\n", attempts);
         }
-    } while (guess != secret);
+    } while (guess != secret && attempts < max_attempts);
     
     printf("\nСпасибо за игру!\n");
     
