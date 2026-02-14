@@ -23,7 +23,11 @@ int main() {
         scanf("%d", &guess);
         attempts++;
         
-        if (guess == secret) {
+        if (guess < secret) {
+            printf("Моё число больше\n");
+        } else if (guess > secret) {
+            printf("Моё число меньше\n");
+        } else {
             printf("\nПОЗДРАВЛЯЮ! Ты угадал!\n");
             printf("Количество попыток: %d\n", attempts);
         }
