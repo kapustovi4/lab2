@@ -4,17 +4,19 @@
 
 int main() {
     int secret, guess;
-    int attempts = 0;
+    int attempts;
     int max_attempts;
     int max_number;
     int level;
+    int repeat = 1;
     
     srand(time(NULL));
-    
+while (repeat == 1) {
+    attempts = 0;
     printf("====================================\n");
     printf("         УГАДАЙ ЧИСЛО\n");
     printf("====================================\n\n");
-    
+
     // Выбор уровня сложности
     printf("Выбери уровень сложности:\n");
     printf("1 - Лёгкий (числа от 1 до 50, 10 попыток)\n");
@@ -71,8 +73,20 @@ int main() {
             printf("Количество попыток: %d\n", attempts);
         }
     } while (guess != secret && attempts < max_attempts);
+
+    while(1) {
+        printf("\nХотите сыграть ещё? (1 — да, 0 — нет): ");
+        scanf("%d", &repeat);
+        if(repeat == 0){
+            break;
+        } else if (repeat == 1) {
+            break;
+        }
+    }    
+}    
     
     printf("\nСпасибо за игру!\n");
     
     return 0;
+
 }
