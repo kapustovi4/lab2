@@ -9,10 +9,15 @@ int main() {
     int max_number;
     int level;
     int repeat = 1;
+    int games = 0; 
+    int wins = 0;
+    int procent;
+
     
     srand(time(NULL));
 while (repeat == 1) {
     attempts = 0;
+    games++;
     printf("====================================\n");
     printf("         УГАДАЙ ЧИСЛО\n");
     printf("====================================\n\n");
@@ -71,6 +76,7 @@ while (repeat == 1) {
         } else {
             printf("\n🎉 ПОЗДРАВЛЯЮ! Ты угадал!\n");
             printf("Количество попыток: %d\n", attempts);
+            wins++;
         }
     } while (guess != secret && attempts < max_attempts);
 
@@ -84,7 +90,16 @@ while (repeat == 1) {
         }
     }    
 }    
-    
+
+    procent = (wins * 100) / games;
+    printf("\n====================================\n");
+    printf("          ИТОГОВАЯ СТАТИСТИКА         ");
+    printf("\n====================================\n");
+    printf("Всего игр: %d\n", games);
+    printf("Побед: %d\n", wins);
+    printf("Процент побед: %d%%", procent);
+    printf("\n====================================\n");
+
     printf("\nСпасибо за игру!\n");
     
     return 0;
