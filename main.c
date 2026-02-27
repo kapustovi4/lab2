@@ -2,6 +2,26 @@
 #include <stdlib.h>
 #include <time.h>
 
+void hint(int x, int y) {
+    if (abs(x-y) <= 5) {
+        printf("🔥 ОЧЕНЬ ГОРЯЧО! ");
+        return;
+    }
+    if (abs(x-y) <= 10) {
+        printf("🔥 Горячо ");
+        return;
+    }
+    if (abs(x-y) <= 20) {
+        printf("👌 Тепло ");
+        return;
+    }
+    if (abs(x-y) > 20) {
+        printf("❄️  Холодно ");
+        return;
+    }
+}
+
+
 int main() {
     int secret, guess;
     int attempts;
@@ -70,8 +90,10 @@ while (repeat == 1) {
         attempts++;
         
         if (guess < secret) {
+            hint(guess, secret);
             printf("Моё число больше\n");
         } else if (guess > secret) {
+            hint(guess, secret);
             printf("Моё число меньше\n");
         } else {
             printf("\n🎉 ПОЗДРАВЛЯЮ! Ты угадал!\n");
@@ -103,5 +125,4 @@ while (repeat == 1) {
     printf("\nСпасибо за игру!\n");
     
     return 0;
-
 }
